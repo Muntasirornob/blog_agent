@@ -4,6 +4,7 @@ RUNTIME_REQUIREMENTS = [
     "langgraph>=0.2",
     "langchain-core>=0.3",
     "langchain-openai>=0.2",
+    "tavily-python>=0.5",
     "pydantic>=2",
     "python-dotenv>=1",
 ]

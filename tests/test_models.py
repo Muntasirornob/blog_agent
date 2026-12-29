@@ -20,6 +20,7 @@ def make_plan(section_types: list[str]) -> dict:
         "blog_title": "Test",
         "audience": "Developers",
         "tone": "Practical",
+        "blog_kind": "explainer",
         "tasks": [make_task(i, t) for i, t in enumerate(section_types, start=1)],
     }
 

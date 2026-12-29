@@ -5,6 +5,7 @@ from collections.abc import Callable
 from langchain_core.language_models import BaseChatModel
 from langchain_core.messages import HumanMessage, SystemMessage
 
+from blog_agent.prompts.research import format_research_context
 from blog_agent.prompts.writer import WRITER_SYSTEM_PROMPT
 from blog_agent.state import SectionResult, WorkerInput
 
@@ -14,6 +15,7 @@ def make_worker(llm: BaseChatModel) -> Callable[[WorkerInput], dict]:
         task = payload["task"]
         plan = payload["plan"]
         bullets_text = "\n- " + "\n- ".join(task.bullets)
+        research_context = format_research_context(payload["mode"], payload["evidence"])
 
         response = llm.invoke(
             [
@@ -28,7 +30,9 @@ def make_worker(llm: BaseChatModel) -> Callable[[WorkerInput], dict]:
                         f"Section type: {task.section_type}\n"
                         f"Goal: {task.goal}\n"
                         f"Target words: {task.target_words}\n"
-                        f"Bullets:{bullets_text}\n"
+                        f"Citations required: {task.requires_citations}\n"
+                        f"Bullets:{bullets_text}\n\n"
+                        f"{research_context}\n"
                     )
                 ),
             ]
