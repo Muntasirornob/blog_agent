@@ -29,6 +29,8 @@ python -m blog_agent "Write a blog on Self Attention"
 
 The post is printed to stdout and saved as Markdown in the output directory (default `outputs/`).
 
+`.env` (your API keys) and `outputs/` are listed in `.gitignore`, so they are never committed.
+
 ## Tests
 
 ```powershell
@@ -42,7 +44,7 @@ Tests use a fake LLM, so they make no API calls.
 ```text
 src/blog_agent/
 ├── cli.py            # command-line entry point
-├── config.py         # defaults (model, output directory)
+├── config.py         # defaults (model, output directory, Tavily max results)
 ├── llm.py            # chat model factory
 ├── models.py         # Task, Plan, RouterDecision, EvidenceItem, EvidencePack
 ├── state.py          # LangGraph state types
